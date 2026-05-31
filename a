@@ -1,0 +1,39 @@
+n=int(input("Enter the size of the array: "))
+a=[0]*(n)
+i=0
+while i<n:
+    a[i]=int(input())
+    i=i+1
+a=[0]+a
+k=int(input("Enter the value of target: "))
+    
+c=0
+d={}
+k1=3
+while k1<=n:
+    l=k1+1
+    while l<=n:
+        x=a[l]+a[k1]
+        z=k-x
+        d[z]=d.get(z,0)+1
+        l=l+1
+    k1=k1+1
+    
+j=2
+while j<=n:
+        i=1
+        while i<j:
+            x=a[i]+a[j]
+            if x in d:
+                c=c+d[x]
+            i=i+1
+        j1=j+2
+        while j1<=n:
+            x=a[j1]+a[j+1]
+            t=k-x
+            d[t]=d.get(t,0)-1
+            j1=j1+1
+        j=j+1
+        
+print(c)
+            
